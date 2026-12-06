@@ -1,0 +1,12 @@
+FÚTBOL LIVE - Cómo publicarla
+
+1. Todos los archivos van SUELTOS, sin carpetas.
+2. GitHub: New repository > nombre futbol-live > Public > Create.
+3. "uploading an existing file" > selecciona los 10 archivos > Commit changes.
+4. Settings > Pages > Branch: main, /(root) > Save. Espera 2 minutos.
+5. Abre https://TU-USUARIO.github.io/futbol-live/
+6. Pulsa ⚙ y pega tu API key de API-Football > Guardar key.
+   (La key NO se pone en ningún archivo.)
+7. iPhone: abre el enlace en Safari > Compartir > Añadir a pantalla de inicio.
+
+Límite gratis: 100 peticiones al día. La app guarda los datos para gastar pocas.

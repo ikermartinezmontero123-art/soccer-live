@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fútbol Live">
+  <title>Fútbol Live</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon-192.png" alt="" width="28" height="28">
+      <span>Fútbol Live</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="btnRefresh" class="icon-btn" aria-label="Actualizar">⟳</button>
+      <button type="button" id="btnSettings" class="icon-btn" aria-label="Ajustes">⚙</button>
+    </div>
+  </header>
+
+  <nav class="dates" aria-label="Fecha">
+    <button type="button" class="chip" data-offset="-1">Ayer</button>
+    <button type="button" class="chip" data-offset="0">Hoy</button>
+    <button type="button" class="chip" data-offset="1">Mañana</button>
+    <input type="date" id="datePicker" class="chip date-input" aria-label="Elegir fecha">
+  </nav>
+
+  <nav class="filters" id="leagueFilters" aria-label="Competiciones"></nav>
+
+  <main id="content" aria-live="polite"></main>
+
+  <p class="footer-note" id="footerNote"></p>
+
+  <!-- Ventana de detalle del partido -->
+  <div class="sheet" id="matchSheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Detalle del partido">
+      <button type="button" class="sheet-close" data-close aria-label="Cerrar">✕</button>
+      <div id="matchHeader"></div>
+      <div class="tabs" id="matchTabs">
+        <button type="button" class="tab active" data-tab="events">Resumen</button>
+        <button type="button" class="tab" data-tab="stats">Estadísticas</button>
+        <button type="button" class="tab" data-tab="lineups">Alineaciones</button>
+        <button type="button" class="tab" data-tab="standings">Clasificación</button>
+        <button type="button" class="tab" data-tab="analysis">Análisis</button>
+      </div>
+      <div id="matchBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Ventana de ajustes -->
+  <div class="sheet" id="settingsSheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Ajustes">
+      <button type="button" class="sheet-close" data-close aria-label="Cerrar">✕</button>
+      <h2>Ajustes</h2>
+      <label for="apiKeyInput" class="label">API key de API-Football</label>
+      <input type="password" id="apiKeyInput" class="text-input" placeholder="Pega aquí tu API key" autocomplete="off">
+      <div class="row">
+        <button type="button" id="btnSaveKey" class="btn primary">Guardar key</button>
+        <button type="button" id="btnShowKey" class="btn">Mostrar</button>
+      </div>
+      <p class="hint">La key se guarda solo en este dispositivo. No la pongas en ningún archivo del repositorio.</p>
+      <p class="hint">Consíguela gratis en dashboard.api-football.com → Account → My Access.</p>
+      <div id="settingsMsg" class="msg" aria-live="polite"></div>
+      <hr>
+      <p class="hint" id="quotaInfo"></p>
+      <button type="button" id="btnClearCache" class="btn">Borrar datos guardados</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
