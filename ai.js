@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var KEY_STORE = 'gemini_key';
-  var MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
+  var MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-flash-latest'];
 
   var sheet = document.getElementById('matchSheet');
   var header = document.getElementById('matchHeader');
@@ -165,9 +165,9 @@
           }
           var msg = (res.j.error && res.j.error.message) || ('HTTP ' + res.status);
           if (res.status === 400 && /API key/i.test(msg)) throw new Error('clave no válida. Pulsa "Cambiar clave".');
-          if (res.status === 429) throw new Error('has llegado al límite gratis. Espera un poco y reintenta.');
-          if (withSearch) return attempt(false);            // reintenta sin búsqueda
-          if (res.status === 404 && i < MODELS.length - 1) { i++; return attempt(true); } // otro modelo
+          if (withSearch) return attempt(false);            // 1º: reintenta sin búsqueda de Google
+          if (i < MODELS.length - 1) { i++; return attempt(false); } // 2º: prueba otro modelo
+          if (res.status === 429) throw new Error('has llegado al límite gratis. Espera 1 minuto y reintenta.');
           throw new Error(msg);
         });
     }
